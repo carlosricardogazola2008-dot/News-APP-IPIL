@@ -1,0 +1,728 @@
+/* ============================================================
+   NEWS APP — style.css
+   Design: Editorial moderno, responsivo, académico
+   Fonte: Google Fonts (DM Sans + DM Serif Display)
+   ============================================================ */
+
+/* ============================================================
+   0. GOOGLE FONTS IMPORT
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+/* ============================================================
+   1. VARIÁVEIS CSS
+   ============================================================ */
+:root {
+    --color-bg:          #f4f6f9;
+    --color-surface:     #ffffff;
+    --color-header-from: #1a3a5c;
+    --color-header-to:   #1e6fbf;
+    --color-accent:      #1e6fbf;
+    --color-accent-dark: #155299;
+    --color-accent-light:#e8f0fb;
+    --color-text-main:   #1a1a2e;
+    --color-text-body:   #4a5568;
+    --color-text-meta:   #8a94a6;
+    --color-border:      #e8ecf2;
+    --color-success:     #22c55e;
+    --color-error:       #ef4444;
+
+    --shadow-card:       0 2px 8px rgba(26,58,92,0.08), 0 8px 24px rgba(26,58,92,0.06);
+    --shadow-card-hover: 0 6px 20px rgba(26,58,92,0.14), 0 16px 40px rgba(26,58,92,0.10);
+    --shadow-sidebar:    4px 0 24px rgba(26,58,92,0.08);
+
+    --radius-card:   14px;
+    --radius-btn:    10px;
+    --radius-input:  10px;
+    --radius-select: 10px;
+
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body:    'DM Sans', 'Segoe UI', sans-serif;
+
+    --sidebar-w: 220px;
+    --transition: 0.25s ease;
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ============================================================
+   3. LAYOUT COM SIDEBAR
+   ============================================================ */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sidebar);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    z-index: 100;
+    padding: 0 0 24px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-accent);
+}
+
+.sidebar-brand span { font-size: 1.4rem; }
+
+.sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-meta);
+    padding: 20px 20px 8px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 10px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-body);
+    transition: background var(--transition), color var(--transition);
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+}
+
+.sidebar nav a .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+/* categoria activa no sidebar */
+.sidebar-cats {
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sidebar-cat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-body);
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: background var(--transition), color var(--transition);
+}
+
+.sidebar-cat:hover,
+.sidebar-cat.active {
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    font-weight: 500;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 0 10px;
+}
+
+.btn-logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-error);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.btn-logout:hover { background: #fef2f2; }
+
+/* ── Main content (ao lado da sidebar) ── */
+.main-content {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   4. HEADER (dentro do main-content)
+   ============================================================ */
+header {
+    background: linear-gradient(135deg, var(--color-header-from) 0%, var(--color-header-to) 100%);
+    color: #fff;
+    padding: 28px 32px;
+    box-shadow: 0 4px 16px rgba(26,58,92,0.20);
+}
+
+header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+header h1::after {
+    content: '';
+    display: block;
+    width: 40px; height: 3px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 2px;
+    margin-top: 8px;
+}
+
+/* ============================================================
+   5. FILTRO SELECT (index.html — versão sem sidebar)
+   ============================================================ */
+.filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px 8px;
+    gap: 12px;
+}
+
+.filter label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-meta);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+#category {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--color-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a94a6' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-select);
+    padding: 10px 40px 10px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-main);
+    cursor: pointer;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    min-width: 180px;
+}
+
+#category:hover,
+#category:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(30,111,191,0.12);
+    outline: none;
+}
+
+/* ============================================================
+   6. GRID DE CARDS
+   ============================================================ */
+#news-container,
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 24px 28px 48px;
+    max-width: 1200px;
+}
+
+/* ============================================================
+   7. CARD
+   ============================================================ */
+.news-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.news-image, .news-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background-color: var(--color-border);
+}
+
+.news-card h3,
+.news-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--color-text-main);
+    padding: 16px 18px 8px;
+    line-height: 1.45;
+}
+
+.news-card p,
+.news-description {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: var(--color-text-body);
+    padding: 0 18px 16px;
+    flex: 1;
+    line-height: 1.65;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.news-link {
+    display: block;
+    text-align: center;
+    margin: 0 18px 18px;
+    padding: 10px 20px;
+    background-color: var(--color-accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: var(--radius-btn);
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.news-link:hover { background-color: var(--color-accent-dark); transform: scale(1.02); }
+
+.news-card button {
+    margin: 0 18px 18px;
+    padding: 9px 18px;
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1.5px solid var(--color-accent);
+    border-radius: var(--radius-btn);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.news-card button:hover {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+/* ============================================================
+   8. FILTROS TIPO PILL (dashboard)
+   ============================================================ */
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 20px 28px 0;
+}
+
+.filters button {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-surface);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-body);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.filters button:hover,
+.filters button.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+}
+
+/* ============================================================
+   9. LOGIN PAGE
+   ============================================================ */
+body.login-page {
+    background: linear-gradient(135deg, #1a3a5c 0%, #1e6fbf 60%, #e8f0fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.login-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 860px;
+    min-height: 520px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(26,58,92,0.30);
+}
+
+/* painel esquerdo — branding */
+.login-brand {
+    flex: 1;
+    background: linear-gradient(160deg, #1a3a5c 0%, #1e6fbf 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 40px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-brand::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -80px; right: -80px;
+}
+
+.login-brand::after {
+    content: '';
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    bottom: -40px; left: -40px;
+}
+
+.login-brand-icon { font-size: 2.8rem; margin-bottom: 16px; }
+
+.login-brand h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.login-brand p {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 260px;
+}
+
+/* painel direito — formulário */
+.login-form-panel {
+    flex: 1;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 40px;
+}
+
+.login-form-panel h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--color-text-main);
+    margin-bottom: 6px;
+}
+
+.login-form-panel .login-sub {
+    font-size: 13px;
+    color: var(--color-text-meta);
+    margin-bottom: 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-meta);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-input);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-text-main);
+    background: var(--color-bg);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(30,111,191,0.12);
+    background: #fff;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 13px;
+    background: var(--color-accent);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border: none;
+    border-radius: var(--radius-btn);
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--color-accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(30,111,191,0.30);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--color-text-meta);
+}
+
+.login-footer a {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.login-footer a:hover { text-decoration: underline; }
+
+#msg {
+    margin-top: 12px;
+    font-size: 13px;
+    text-align: center;
+    min-height: 20px;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+
+#msg.success { background: #f0fdf4; color: var(--color-success); }
+#msg.error   { background: #fef2f2; color: var(--color-error); }
+
+/* ============================================================
+   10. REGISTER PAGE (mesmo estilo do login)
+   ============================================================ */
+body.register-page {
+    background: linear-gradient(135deg, #1a3a5c 0%, #1e6fbf 60%, #e8f0fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* ============================================================
+   11. ERRO / VAZIO
+   ============================================================ */
+#news-container p {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-text-meta);
+    font-size: 15px;
+    padding: 48px 0;
+}
+
+/* ============================================================
+   12. RESPONSIVO
+   ============================================================ */
+@media (max-width: 900px) {
+    .login-brand { display: none; }
+    .login-wrapper { max-width: 440px; }
+}
+
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); transition: transform var(--transition); }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; }
+
+    header { padding: 20px 16px; }
+
+    #news-container, .grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 18px;
+        padding: 16px 16px 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    #news-container, .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 12px 12px 36px;
+    }
+
+    .filters { padding: 16px 12px 0; }
+
+    .login-form-panel { padding: 32px 24px; }
+}
+
+/* ============================================================
+   DESTAQUE DO DIA
+   ============================================================ */
+#featured-container {
+    padding: 24px 28px 0;
+    max-width: 1200px;
+}
+
+.featured-card {
+    position: relative;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card-hover);
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    min-height: 280px;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.featured-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(26,58,92,0.16);
+}
+
+.featured-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(30,111,191,0.30);
+}
+
+.featured-image {
+    width: 45%;
+    object-fit: cover;
+    display: block;
+    background-color: var(--color-border);
+    flex-shrink: 0;
+}
+
+.featured-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 28px;
+    gap: 12px;
+}
+
+.featured-title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--color-text-main);
+    line-height: 1.35;
+}
+
+.featured-description {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--color-text-body);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+}
+
+.featured-link {
+    align-self: flex-start;
+    margin: 0;
+    padding: 11px 24px;
+}
+
+/* Responsivo — destaque em coluna no mobile */
+@media (max-width: 768px) {
+    .featured-card { flex-direction: column; }
+    .featured-image { width: 100%; height: 200px; }
+    .featured-body { padding: 20px 18px; }
+    .featured-title { font-size: 1.15rem; }
+    #featured-container { padding: 16px 16px 0; }
+}

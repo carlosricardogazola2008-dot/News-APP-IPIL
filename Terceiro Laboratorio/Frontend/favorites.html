@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Favoritos — News App</title>
+<link rel="stylesheet" href="style .css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>📰</span> NewsApp
+        </div>
+
+        <p class="sidebar-label">Menu</p>
+        <nav>
+            <a href="dashboard.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="favorites.html" class="active">
+                <span class="nav-icon">⭐</span> Favoritos
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">
+                <span>🚪</span> Sair
+            </button>
+        </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <div class="main-content">
+
+        <header>
+            <h1>⭐ Favoritos</h1>
+        </header>
+
+        <div class="grid">
+
+            <div class="news-card">
+                <img src="https://source.unsplash.com/400x200/?ai" class="news-image">
+                <div class="news-title">Notícia Guardada</div>
+                <div class="news-description">Resumo guardado pelo utilizador sobre este artigo importante.</div>
+                <button>🗑️ Remover</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>News App</title>
+<link rel="stylesheet" href="style .css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>📰</span> NewsApp
+        </div>
+
+        <p class="sidebar-label">Menu</p>
+        <nav>
+            <a href="index.html" class="active">
+                <span class="nav-icon">🏠</span> Home
+            </a>
+            <a href="favorites.html">
+                <span class="nav-icon">⭐</span> Favoritos
+            </a>
+        </nav>
+
+        <p class="sidebar-label">Categorias</p>
+        <div class="sidebar-cats">
+            <button class="sidebar-cat active" onclick="filterCat(this, 'technology')">🖥️ Tecnologia</button>
+            <button class="sidebar-cat" onclick="filterCat(this, 'business')">💼 Negócios</button>
+            <button class="sidebar-cat" onclick="filterCat(this, 'sports')">⚽ Desporto</button>
+            <button class="sidebar-cat" onclick="filterCat(this, 'health')">🩺 Saúde</button>
+            <button class="sidebar-cat" onclick="filterCat(this, 'science')">🔬 Ciência</button>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">
+                <span>🚪</span> Sair
+            </button>
+        </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <div class="main-content">
+
+        <header>
+            <h1>📰 News App</h1>
+        </header>
+
+        <!-- Destaque do Dia -->
+        <div id="featured-container"></div>
+
+        <!-- Restantes notícias -->
+        <div id="news-container"></div>
+
+    </div>
+</div>
+
+<script>
+let currentCategory = 'technology';
+
+function filterCat(btn, cat) {
+    document.querySelectorAll('.sidebar-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = cat;
+    loadNews();
+}
+
+async function loadNews() {
+    const featured  = document.getElementById("featured-container");
+    const container = document.getElementById("news-container");
+
+    featured.innerHTML  = "";
+    container.innerHTML = "<p>A carregar notícias...</p>";
+
+    try {
+        const res  = await fetch("http://127.0.0.1:5000/news?category=" + currentCategory);
+        const data = await res.json();
+
+        container.innerHTML = "";
+
+        if (!Array.isArray(data) || data.length === 0) {
+            container.innerHTML = "<p>Erro ao carregar notícias.</p>";
+            return;
+        }
+
+        // ── Primeira notícia em destaque ──
+        const top = data[0];
+        featured.innerHTML = `
+            <div class="featured-card">
+                <div class="featured-badge">🌟 Destaque do Dia</div>
+                <img class="featured-image" src="${top.image || ''}" alt="${top.title || ''}">
+                <div class="featured-body">
+                    <div class="featured-title">${top.title || ''}</div>
+                    <div class="featured-description">${top.description || ''}</div>
+                    <a class="news-link featured-link" href="${top.url}" target="_blank">Ler mais</a>
+                </div>
+            </div>
+        `;
+
+        // ── Restantes notícias em cards normais ──
+        data.slice(1).forEach(article => {
+            const card = document.createElement("div");
+            card.className = "news-card";
+            card.innerHTML = `
+                <img class="news-image" src="${article.image || ''}">
+                <div class="news-title">${article.title || ''}</div>
+                <div class="news-description">${article.description || ''}</div>
+                <a class="news-link" href="${article.url}" target="_blank">Ler mais</a>
+            `;
+            container.appendChild(card);
+        });
+
+    } catch (err) {
+        container.innerHTML = "<p>Erro de ligação ao servidor.</p>";
+    }
+}
+
+function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+loadNews();
+</script>
+
+</body>
+</html>

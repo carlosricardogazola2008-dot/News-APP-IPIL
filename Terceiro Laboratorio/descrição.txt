@@ -1,0 +1,220 @@
+1. Introdução
+
+Neste projeto estamos a desenvolver uma aplicação agregadora de notícias com autenticação de utilizadores, personalização de conteúdos e integração de uma API de notícias. O objetivo é criar uma plataforma onde os utilizadores possam visualizar notícias organizadas por categorias, guardar favoritos e receber conteúdos personalizados.
+
+🛠️ 2. Tecnologias escolhidas
+
+Para o desenvolvimento do projeto foram escolhidas as seguintes tecnologias:
+
+Frontend: HTML, CSS e JavaScript
+Backend: Python com Flask
+Base de dados: SQLite
+API de notícias: NewsAPI (ou equivalente)
+Sistema operativo: Windows
+📁 3. Estrutura inicial do projeto
+
+Foi criada a pasta principal do projeto no ambiente de trabalho com o nome lab-git-api, contendo uma subpasta chamada terceiro laboratorio, onde será desenvolvido o sistema principal.
+
+Dentro desta pasta foram criadas as seguintes estruturas:
+
+backend (lógica do servidor)
+frontend (interface do utilizador)
+database (armazenamento de dados)
+utils (funções auxiliares)
+prototipo (versões iniciais do design)
+⚙️ 4. Configuração do ambiente
+
+Foi iniciado o ambiente de desenvolvimento em Windows com os seguintes passos:
+
+Instalação do Python
+Criação de um ambiente virtual (venv)
+Instalação das dependências iniciais (Flask, Flask-CORS, Flask-Bcrypt)
+Configuração do projeto no terminal
+🧠 5. Preparação do backend
+
+Foi criado o ficheiro principal do backend:
+
+backend/app.py
+
+Este ficheiro será responsável por iniciar o servidor da aplicação utilizando Flask e permitir a criação das rotas principais da API.
+
+🗄️ 6. Base de dados
+
+Foi definida a estrutura inicial da base de dados utilizando SQLite, com as seguintes tabelas:
+
+utilizadores (registo e login)
+favoritos (artigos guardados)
+preferências (categorias escolhidas)
+📌 7. Objetivo atual
+
+Neste momento o projeto encontra-se na fase inicial de configuração, com a estrutura organizada e o ambiente preparado. O próximo passo será desenvolver o sistema de autenticação (registo, login e logout) e ligação ao backend.
+
+🚀 8. Próximos passos
+Finalizar configuração do Flask
+Implementar autenticação de utilizadores
+Integrar API de notícias
+Criar interface principal com cards de notícias
+Implementar sistema de favoritos e personalizaçãos
+
+
+RELATÓRIO DE DESENVOLVIMENTO DO PROJETO
+🔐 9. Sistema de Registo de Utilizadores
+
+Nesta fase foi implementado o sistema de registo de utilizadores. Foi criada uma página de registo no frontend onde o utilizador pode inserir nome, email e palavra-passe.
+
+Os dados são enviados para o backend através de requisições HTTP e processados por uma API desenvolvida em Flask. As palavras-passe são guardadas de forma segura na base de dados utilizando encriptação (bcrypt).
+
+⚙️ 10. Integração Frontend e Backend
+
+Foi estabelecida a comunicação entre o frontend e o backend utilizando JavaScript com fetch API. Esta ligação permite que os dados inseridos no formulário de registo sejam enviados diretamente para o servidor.
+
+O backend responde com mensagens de sucesso ou erro, que são exibidas no ecrã para o utilizador.
+
+🗄️ 11. Base de Dados
+
+Foi utilizada uma base de dados SQLite para armazenar os utilizadores registados.
+
+A tabela de utilizadores contém:
+
+id
+nome
+email
+password encriptada
+
+A base de dados é atualizada automaticamente sempre que um novo utilizador é registado.
+
+🧪 12. Testes Realizados
+
+Foram realizados testes manuais para verificar o funcionamento do sistema de registo.
+
+Os testes incluíram:
+
+preenchimento do formulário de registo
+envio de dados para o backend
+verificação de criação de utilizador na base de dados
+confirmação de resposta de sucesso na interface
+
+Os testes foram bem-sucedidos, indicando que o sistema de registo está funcional.
+
+📌 13. Estado Atual do Projeto
+
+Neste momento, o projeto já possui:
+
+ambiente de desenvolvimento configurado
+backend funcional em Flask
+sistema de registo de utilizadores
+base de dados SQLite ativa
+integração entre frontend e backend
+🚀 14. Próximos Passos
+
+O próximo passo será implementar:
+
+sistema de login de utilizadores
+gestão de sessão
+proteção de páginas autenticadas
+integração com API de notícias
+início da personalização de conteúdos
+
+🔐 15. Sistema de Login de Utilizadores
+
+Nesta fase foi implementado o sistema de login da aplicação. Após o registo de utilizadores, foi desenvolvido um mecanismo de autenticação que permite aos utilizadores iniciarem sessão na plataforma através do email e palavra-passe.
+
+O backend valida as credenciais introduzidas e verifica os dados armazenados na base de dados.
+
+🧠 16. Validação de Credenciais
+
+O sistema realiza a verificação da palavra-passe utilizando encriptação (bcrypt), garantindo maior segurança no armazenamento e comparação de passwords.
+
+Se as credenciais forem válidas, o utilizador é autenticado com sucesso.
+
+🔗 17. Gestão de Sessão
+
+Após o login, é criada uma sessão no servidor utilizando Flask, permitindo identificar o utilizador durante a navegação.
+
+Esta sessão permite:
+
+manter o utilizador autenticado
+permitir acesso a funcionalidades restritas
+associar ações ao utilizador ativo
+⚙️ 18. Integração Frontend e Backend
+
+Foi implementada comunicação entre o frontend e o backend através de requisições HTTP (fetch API). O formulário de login envia os dados para o servidor e recebe respostas em formato JSON.
+
+As mensagens de sucesso ou erro são apresentadas diretamente na interface do utilizador.
+
+🧪 19. Testes Realizados
+
+Foram realizados testes ao sistema de login, incluindo:
+
+tentativa de login com dados válidos
+tentativa de login com dados inválidos
+verificação de criação de sessão
+confirmação de resposta do backend
+
+Os testes demonstraram que o sistema de autenticação está a funcionar corretamente.
+
+📌 20. Estado Atual do Projeto
+
+Neste momento, o sistema já possui:
+
+registo de utilizadores funcional
+login e logout implementados
+sessões de utilizador ativas
+base de dados SQLite operacional
+backend Flask funcional
+frontend ligado ao backend
+🚀 21. Próximo Passo
+
+O próximo passo será a implementação de:
+
+dashboard principal com notícias
+integração com API de notícias (ex: NewsAPI)
+apresentação de notícias em cards
+sistema de categorias
+início da personalização de conteúdo
+
+Exibição de Notícias em Cards
+
+Nesta fase foi implementada a apresentação das notícias na interface da aplicação através de um sistema de cards dinâmicos. O objetivo principal foi melhorar a experiência do utilizador, tornando a leitura das notícias mais visual, organizada e intuitiva.
+
+As notícias são obtidas a partir de uma API pública de notícias (NewsAPI), sendo processadas pelo backend e enviadas para o frontend em formato JSON.
+
+⚙️ Implementação
+
+No frontend, foi desenvolvido um sistema em JavaScript responsável por fazer requisições ao backend e carregar dinamicamente as notícias na página principal.
+
+Cada notícia recebida é transformada num card contendo:
+
+Imagem ilustrativa do artigo
+Título da notícia
+Breve descrição
+Link para o artigo original
+
+Os elementos são criados dinamicamente no DOM, permitindo que a interface seja atualizada automaticamente sem necessidade de recarregar a página.
+
+🎨 Interface
+
+Foi aplicada estilização em CSS para organizar os cards em formato de grelha (grid), garantindo:
+
+Layout responsivo
+Boa leitura em diferentes dispositivos
+Efeito visual ao passar o rato sobre os cards (hover)
+Estrutura limpa e moderna
+🔗 Integração com Backend
+
+O frontend comunica com o backend através de requisições HTTP (fetch API). O backend, por sua vez, faz a ligação com a API de notícias e devolve os dados já formatados.
+
+🧪 Testes Realizados
+
+Foram realizados testes para verificar:
+
+Carregamento correto das notícias
+Exibição de imagens e textos
+Funcionamento dos links para artigos externos
+Responsividade da grelha de cards
+
+Os resultados demonstraram que a interface funciona corretamente e apresenta as notícias de forma estável.
+
+📌 Conclusão da Fase
+
+A fase de exibição de notícias em cards foi concluída com sucesso, permitindo uma visualização clara e organizada das informações. Esta etapa é fundamental para a experiência do utilizador e serve de base para funcionalidades futuras como filtros por categoria e personalização de conteúdo.

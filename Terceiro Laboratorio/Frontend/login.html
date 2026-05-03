@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Login — News App</title>
+<link rel="stylesheet" href="style .css">
+</head>
+
+<body class="login-page">
+
+<div class="login-wrapper">
+
+    <!-- Painel esquerdo: branding emocional -->
+    <div class="login-brand">
+        <div class="login-brand-icon">📰</div>
+        <h1>Bem-vindo de volta.</h1>
+        <p>O teu feed personalizado de notícias está à tua espera. Fica informado sobre o que realmente importa.</p>
+    </div>
+
+    <!-- Painel direito: formulário -->
+    <div class="login-form-panel">
+
+        <h2>Entrar na conta</h2>
+        <p class="login-sub">Introduz os teus dados para continuar</p>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="exemplo@email.com">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+
+        <button class="btn-primary" onclick="login()">Entrar</button>
+
+        <p id="msg"></p>
+
+        <p class="login-footer">
+            Ainda não tens conta? <a href="register.html">Criar conta</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+async function login() {
+    const email    = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const msg      = document.getElementById("msg");
+
+    try {
+        const res  = await fetch("http://127.0.0.1:5000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (data.user) {
+            localStorage.setItem("user", data.user);
+            msg.className = "success";
+            msg.innerText = "✓ Login com sucesso! A redirecionar...";
+            setTimeout(() => { window.location.href = "index.html"; }, 600);
+        } else {
+            msg.className = "error";
+            msg.innerText = data.error || "Email ou password incorretos.";
+        }
+    } catch (err) {
+        msg.className = "error";
+        msg.innerText = "Erro de ligação ao servidor.";
+    }
+}
+</script>
+
+</body>
+</html>

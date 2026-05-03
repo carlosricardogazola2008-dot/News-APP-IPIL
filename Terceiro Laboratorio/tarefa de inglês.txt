@@ -1,0 +1,25 @@
+Exercício 2A
+The title "Memory in a flash!" is suitable because flash memory gets its name from how fast it can be erased — in a flash, meaning very quickly. So the title is a play on words between the speed of flash memory and the expression "in a flash."
+
+
+
+
+
+
+
+
+Exercício 2B — Answer the questions
+1. What is flash memory?
+Flash memory is a type of non-volatile memory that can be electronically erased and reprogrammed, meaning it retains data even when the power is turned off.
+2. What are the differences between RAM and flash memory?
+RAM is volatile, meaning it loses data when the power is off. Flash memory is non-volatile, so it retains information even without power. Flash memory is also not as fast as RAM, with transfer rates of 12MB per second.
+3. What can devices which use multi-level cell technology do?
+They can store more than one bit of data per cell, increasing storage capacity.
+4. What are the differences between flash drives and external hard drives?
+Flash drives are more easily transported, use solid-state technology with no fragile moving parts, and are less likely to break if dropped. However, they have less storage capacity than hard drives.
+5. What is the advantage of using U3 technology in flash drives?
+U3 smart drives allow users to store both applications and data, and can carry applications that run on the host computer without requiring installation.
+6. How much data can a flash memory card hold?
+Flash memory cards can range from 8MB to several gigabytes.
+7. What is the name of the flash card created by Sony for its digital cameras?
+It is called the Memory Stick, used in Sony's digital cameras, video camcorders and the PlayStation Portable.
